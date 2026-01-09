@@ -1,0 +1,43 @@
+
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+public class KaryawanRecursion {
+
+    public static void main(String[] args) {
+        // Misalnya data JSON telah disimpan dalam variabel 'dataJson'
+        String dataJson = "["
+                + "{\"nama\": \"Agus Sasmito\", \"jabatan\": \"Direktur Utama\", \"Karyawan\": ["
+                + "{\"nama\": \"Sutejo Adi\", \"jabatan\": \"Direktur Keuangan\", \"Karyawan\": ["
+                + "{\"nama\": \"Alvin\", \"jabatan\": \"Akuntan\", \"Karyawan\": []"
+                + "]}},"
+                + "{\"nama\": \"Maman Supeno\", \"jabatan\": \"Direktur Operasional\", \"Karyawan\": ["
+                + "{\"nama\": \"Bela\", \"jabatan\": \"Programmer\", \"Karyawan\": []"
+                + "]}"
+                + "]}"
+                + "]";
+        
+        // Konversi string JSON menjadi JSONArray
+        JSONArray karyawanData = new JSONArray(dataJson);
+        
+        // Panggil fungsi rekursif untuk menampilkan data karyawan
+        tampilkanKaryawan(karyawanData, 0);
+    }
+
+    // Fungsi rekursif untuk menampilkan data karyawan
+    public static void tampilkanKaryawan(JSONArray karyawan, int level) {
+        for (int i = 0; i < karyawan.length(); i++) {
+            JSONObject karyawanObj = karyawan.getJSONObject(i);
+            // Menampilkan nama dan jabatan
+            String nama = karyawanObj.getString("nama");
+            String jabatan = karyawanObj.getString("jabatan");
+            System.out.println(" ".repeat(level * 2) + "Nama: " + nama + ", Jabatan: " + jabatan);
+            
+            // Jika ada data karyawan di bawahnya, panggil fungsi rekursif lagi
+            if (karyawanObj.has("Karyawan")) {
+                JSONArray subKaryawan = karyawanObj.getJSONArray("Karyawan");
+                tampilkanKaryawan(subKaryawan, level + 1);
+            }
+        }
+    }
+}
